@@ -1,0 +1,295 @@
+﻿/* ==========================================
+   1. CONFIGURACIÓN GENERAL Y VARIABLES
+   ========================================== */
+:root {
+    --verde-primario: #28a745;
+    --verde-oscuro: #1e7e34;
+    --verde-claro: #e8f5e9;
+    --gris-oscuro: #212529;
+    --gris-suave: #f8f9fa;
+    --blanco: #ffffff;
+    --fuente-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en los enlaces */
+}
+
+body {
+    font-family: var(--fuente-principal);
+    background-color: var(--gris-suave);
+    color: var(--gris-oscuro);
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   2. SECCIÓN HERO (Presentación Principal)
+   ========================================== */
+.hero {
+    position: relative;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Efecto Parallax en computadores */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--blanco);
+}
+
+    /* Capa oscura transparente sobre la foto de fondo para mejorar la lectura del texto */
+    .hero .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.6));
+        z-index: 1;
+    }
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero .titulo {
+    font-size: 4rem;
+    font-weight: 800;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+    margin-bottom: 20px;
+}
+
+.hero .subtitulo {
+    font-size: 1.5rem;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+    margin-bottom: 35px;
+    font-weight: 300;
+}
+
+/* Animación de entrada para el título */
+.animate-title {
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Botón flotante y flecha indicadora */
+.boton-explorar {
+    border-radius: 50px;
+    padding: 12px 35px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.hero .flecha {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+    color: var(--blanco);
+    z-index: 2;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translate(-50%, 0);
+    }
+
+    40% {
+        transform: translate(-50%, -15px);
+    }
+
+    60% {
+        transform: translate(-50%, -7px);
+    }
+}
+
+/* ==========================================
+   3. SECCIÓN SUBREGIONES (Tarjetas)
+   ========================================== */
+.tarjeta {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: var(--blanco);
+}
+
+    .tarjeta:hover {
+        transform: translateY(-8px); /* Eleva la tarjeta */
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15) !important;
+    }
+
+.imagen-card {
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.tarjeta:hover .imagen-card {
+    transform: scale(1.05); /* Efecto zoom en la foto al pasar el cursor */
+}
+
+/* Estilos personalizados para tu botón dinámico .btn-ver-mas */
+.btn-ver-mas {
+    font-weight: 600;
+    border-radius: 30px;
+    padding: 8px 20px;
+    transition: all 0.2s ease;
+}
+
+    .btn-ver-mas:hover {
+        background-color: var(--verde-oscuro) !important;
+        transform: scale(1.03);
+    }
+
+/* ==========================================
+   4. SECCIÓN GALERÍA
+   ========================================== */
+.galeria {
+    background-color: #1c2833; /* Fondo oscuro elegante */
+}
+
+/* Reemplaza o complementa tu clase anterior con esta */
+.galeria-item {
+    width: 100%;
+    height: 250px;
+    object-fit: cover; /* Evita que las fotos se deformen o estiren */
+    cursor: pointer; /* Muestra la mano interactiva */
+    border-radius: 8px;
+    transition: transform 0.3s ease, filter 0.3s ease, box-shadow 0.3s ease;
+}
+
+    /* Efectos visuales al pasar el mouse */
+    .galeria-item:hover {
+        transform: scale(1.03);
+        filter: brightness(1.1);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+
+/* ==========================================
+   5. DISEÑO DEL MODAL Y FOOTER
+   ========================================== */
+.modal-content {
+    border-radius: 20px;
+    border: none;
+    overflow: hidden;
+}
+
+.modal-header {
+    background-color: var(--verde-claro);
+    color: var(--verde-oscuro);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.footer {
+    background-color: var(--gris-oscuro);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 40px 20px;
+    margin-top: 0;
+}
+
+    .footer h3 {
+        color: var(--blanco);
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+/* ==========================================
+   6. RESPONSIVIDAD (Ajustes para Celulares)
+   ========================================== */
+@media (max-width: 768px) {
+    .hero .titulo {
+        font-size: 2.5rem;
+    }
+
+    .hero .subtitulo {
+        font-size: 1.1rem;
+    }
+
+    .hero {
+        background-attachment: scroll; /* Desactiva parallax en celulares por rendimiento */
+    }
+
+    #imagenModal {
+        height: 250px !important; /* Ajusta la foto del modal en pantallas pequeñas */
+    }
+}
+
+
+
+
+
+/* Elementos ocultos (Listo para cuando subas o bajes de largo) */
+.animar-scroll {
+    opacity: 0;
+    transform: translateY(25px); /* Reducido de 40px a 25px para mayor suavidad */
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity, transform;
+}
+
+    /* Estado activo cuando está en pantalla */
+    .animar-scroll.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+
+/* Efecto retrasado opcional para cuadrículas (diseño escalonado) */
+.retraso-1 {
+    transition-delay: 0.1s;
+}
+
+.retraso-2 {
+    transition-delay: 0.2s;
+}
+
+.retraso-3 {
+    transition-delay: 0.3s;
+}
+
+
+
+
+
+/* --- EFECTO REVELADO LATERAL PARA SUBREGIONES --- */
+
+/* Tarjeta Izquierda (Se desliza desde la izquierda) */
+.revelar-izquierda {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: opacity, transform;
+}
+
+/* Tarjeta Derecha (Se desliza desde la derecha) */
+.revelar-derecha {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: opacity, transform;
+}
+
+    /* Estado activo para ambos lados cuando entran en el scroll */
+    .revelar-izquierda.visible,
+    .revelar-derecha.visible {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
